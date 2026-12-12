@@ -11,16 +11,24 @@ class MediaInspector
 {
     public function validateUpload(UploadedFile $file): void
     {
-        if (! $file->isValid() || strtolower($file->getClientOriginalExtension()) !== 'mp4'
+        if (! $file->isValid() || ! in_array(strtolower($file->getClientOriginalExtension()), ['mp4', 'mov'], true)
             || $file->getSize() <= 0 || $file->getSize() > config('video_library.max_video_kib') * 1024
-            || ! in_array($file->getMimeType(), ['video/mp4', 'application/mp4'], true)) {
-            $this->invalid('ارفع ملف MP4 صالحًا ضمن الحجم المسموح.');
+            || ! in_array($file->getMimeType(), ['video/mp4', 'application/mp4', 'video/quicktime'], true)) {
+            $this->invalid('ارفع ملف MP4 أو MOV صالحًا ضمن الحجم المسموح.');
         }
     }
 
-    public function inspect(string $path): array
+    public function prepareMov(string $source, string $target): void
     {
-        $this->checkContainer($path);
+        // Validate the original tracks before remuxing; never hide incompatible or corrupt input.
+        $this->inspect($source, true);
+        $this->run(array_merge($this->input($source), ['-map', '0', '-c', 'copy', '-movflags', '+faststart',
+            '-f', 'mp4', '-y', $target]), config('video_library.decode_timeout_seconds'));
+    }
+
+    public function inspect(string $path, bool $quickTime = false): array
+    {
+        $this->checkContainer($path, $quickTime);
         $json = $this->run([
             config('video_library.ffprobe'), '-v', 'error', '-protocol_whitelist', 'file', '-format_whitelist', 'mov',
             '-enable_drefs', '0', '-use_absolute_path', '0', '-show_entries',
@@ -161,7 +169,7 @@ class MediaInspector
         return $output;
     }
 
-    private function checkContainer(string $path): void
+    private function checkContainer(string $path, bool $quickTime = false): void
     {
         $handle = fopen($path, 'rb');
         try {
@@ -196,13 +204,13 @@ class MediaInspector
                 }
                 if ($type === 'ftyp') {
                     $brand = fread($handle, 4);
-                    $ftyp = in_array($brand, ['isom', 'iso2', 'mp41', 'mp42', 'avc1', 'M4V '], true);
+                    $ftyp = in_array($brand, $quickTime ? ['qt  ', 'isom', 'iso2', 'mp41', 'mp42', 'avc1', 'M4V '] : ['isom', 'iso2', 'mp41', 'mp42', 'avc1', 'M4V '], true);
                 }
                 if ($type === 'moov') {
                     $moov = true;
                 }
                 if ($type === 'mdat') {
-                    if (! $moov) {
+                    if (! $moov && ! $quickTime) {
                         $this->invalid('صدّر MP4 مع خيار Fast Start أو Web Optimized لتشغيله مباشرة.');
                     }
                     $mdat = true;

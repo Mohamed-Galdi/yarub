@@ -16,7 +16,7 @@ Development work: 2026-10-26. Implements Phase 2 only; Phase 1 decisions remain 
 
 | Setting | Current behavior/default |
 | --- | --- |
-| Video file | `.mp4`, actual MP4 MIME, accepted ISO MP4 brand, intact top-level atoms, moov before mdat (Fast Start/Web Optimized). No automatic remux/transcode. |
+| Video file | `.mp4` or `.mov`, actual MP4/QuickTime MIME, accepted ISO MP4 or QuickTime brand and intact top-level atoms. MP4 requires moov before mdat (Fast Start/Web Optimized). MOV tracks are validated, then losslessly remuxed to Fast Start MP4 and inspected again for delivery. No codec transcoding: MOV must meet the same track/orientation requirements below. |
 | Video track | Exactly one H.264 track; Baseline/Constrained Baseline/Main/High, positive level up to 4.2, yuv420p 8-bit, progressive/unknown field order, positive average frame rate up to 60 fps. Full decode must succeed. |
 | Orientation | Physically portrait (height > width), square pixels, no nonzero rotation metadata. Preserve source aspect ratio; 9:16 is a presentation target, not a forced crop. |
 | Audio | None or one AAC-LC track, 1–2 channels, at most 48 kHz. Other/extra streams rejected. |

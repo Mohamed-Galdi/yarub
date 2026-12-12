@@ -24,3 +24,5 @@ FORM: code-led local extension. The approved roadmap fixes the structure and wor
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 Ordinary-extension boundary: compare with incumbent Qudrat tokens and preserve existing design files; no global DESIGN.md replacement is authorized. User-supplied or generated video covers are application data, not shipping design artwork.
+
+Uploader refinement (2026-12-12): file inputs retain native selection and keyboard access beneath Arabic controls. Show the selected filename and a change action, with the automatic-cover hint. Format, orientation, size, and codec/export requirements appear only in validation errors. Reviewed empty and selected states at desktop, 390 px, and 320 px using an isolated static Blade render and a synthetic video; no production upload or database access.

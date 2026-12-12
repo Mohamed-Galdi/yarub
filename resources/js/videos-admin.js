@@ -74,6 +74,21 @@ if (root) {
         const url = URL.createObjectURL(file); localUrls.set(name, url); return url;
     }
     const formVideo = root.querySelector('[data-form-video]');
+    root.querySelectorAll('[data-file-picker]').forEach(picker => {
+        const input = picker.querySelector('input[type="file"]');
+        const name = picker.querySelector('[data-file-name]');
+        const action = picker.querySelector('[data-file-action]');
+        const update = () => {
+            const file = input.files[0];
+            name.textContent = file ? file.name : name.dataset.empty;
+            name.title = file ? file.name : '';
+            action.textContent = file ? action.dataset.change : action.dataset.choose;
+            picker.classList.toggle('has-file', Boolean(file));
+            input.setCustomValidity(input.required && !file ? input.dataset.requiredMessage : '');
+        };
+        input.addEventListener('change', update);
+        update();
+    });
     const originalSource = formVideo?.getAttribute('src');
     const originalPoster = formVideo?.getAttribute('poster');
     root.querySelector('input[name="video"]')?.addEventListener('change', event => {

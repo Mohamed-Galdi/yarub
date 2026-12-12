@@ -110,13 +110,17 @@ class VideoManager
             $metadata = [];
             if ($source) {
                 $target = $this->files->reserve($newVideo);
-                $stream = fopen($source->getPathname(), 'rb');
-                try {
-                    if (! $this->files->disk()->put($newVideo, $stream)) {
-                        throw new \RuntimeException('Cannot store video.');
+                if (strtolower($source->getClientOriginalExtension()) === 'mov') {
+                    $this->inspector->prepareMov($source->getPathname(), $target);
+                } else {
+                    $stream = fopen($source->getPathname(), 'rb');
+                    try {
+                        if (! $this->files->disk()->put($newVideo, $stream)) {
+                            throw new \RuntimeException('Cannot store video.');
+                        }
+                    } finally {
+                        fclose($stream);
                     }
-                } finally {
-                    fclose($stream);
                 }
                 $metadata = $this->inspector->inspect($target);
             }

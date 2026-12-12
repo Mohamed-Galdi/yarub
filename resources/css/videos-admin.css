@@ -67,6 +67,21 @@
 .video-field label span { color: #64748b; font-size: .85rem; margin-inline-start: .35rem; }
 .video-help { font-size: .9rem; margin: .25rem 0 .65rem; }
 .video-file-field { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+.video-upload { position: relative; display: flex; align-items: center; gap: .85rem; min-width: 0; padding: 1rem; border: 1px dashed #9495b2; border-radius: .65rem; background: #fafaff; }
+[data-video-admin] .video-upload input[type=file] { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.video-upload:hover, .video-upload:focus-within { border-color: #292a65; background: #f3f3fa; }
+.video-upload:has(:focus-visible) { outline: 2px solid #292a65; outline-offset: 3px; }
+.video-upload:has([aria-invalid=true]) { border-color: #991b1b; background: #fef2f2; }
+.video-upload:has(:disabled) { opacity: .55; }
+[data-video-admin] .video-upload input:disabled { cursor: not-allowed; }
+.video-upload-icon { width: 1.75rem; height: 1.75rem; flex: 0 0 auto; color: #292a65; }
+.video-upload-copy { flex: 1; min-width: 0; }
+.video-upload-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; font-size: .95rem; color: #292a65; }
+.video-upload-hint, .video-upload-note { margin: .2rem 0 0; font-size: .8rem; color: #565d71; }
+.video-upload-note { margin-top: .5rem; }
+.video-upload-action { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .45rem .85rem; flex-shrink: 0; border: 1px solid #d5dbe4; border-radius: .5rem; background: white; color: #292a65; font-size: .9rem; }
+.video-upload.has-file { border-style: solid; }
+@media (max-width: 480px) { .video-upload { gap: .65rem; flex-wrap: wrap; padding: .85rem; } .video-upload-copy { flex-basis: calc(100% - 2.5rem); } .video-upload-action { width: 100%; } }
 .video-form-footer { display: flex; gap: 1.25rem; align-items: center; margin-top: 1.5rem; }
 .video-check { display: flex !important; align-items: start; gap: .65rem; margin-top: 1rem; }
 .video-check input { margin-top: .4rem; }

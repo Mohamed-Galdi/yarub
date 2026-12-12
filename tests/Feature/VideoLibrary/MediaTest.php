@@ -113,6 +113,28 @@ class MediaTest extends VideoLibraryTestCase
         $this->assertStringNotContainsString('video_path', $response->getContent());
     }
 
+    public function test_mov_upload_and_replacement_are_published_as_mp4(): void
+    {
+        $fixture = $this->fixture('quicktime', ['-f', 'mov', '-movflags', '-faststart']);
+        $source = new UploadedFile($fixture->getPathname(), 'portrait.MOV', 'video/quicktime', null, true);
+        $response = $this->actingAs($this->admin)->postJson(route('admin.videos.store'),
+            $this->metadata() + ['request_key' => (string) Str::uuid(), 'video' => $source]);
+        $response->assertOk()->assertJsonPath('video.processing_state', 'ready');
+        $video = LibraryVideo::findOrFail($response->json('video.id'));
+        $oldPath = $video->video_path;
+        $path = app(MediaFiles::class)->path($oldPath);
+        $this->assertSame('video/mp4', mime_content_type($path));
+        $this->assertSame(filesize($path), $video->byte_size);
+        app(MediaInspector::class)->inspect($path);
+
+        $this->postJson(route('admin.videos.replace', $video),
+            ['request_key' => (string) Str::uuid(), 'video' => $source])->assertOk();
+        $current = $video->fresh();
+        $this->assertNotSame($oldPath, $current->video_path);
+        $this->assertTrue($current->isEligible());
+        $this->assertSame('video/mp4', mime_content_type(app(MediaFiles::class)->path($current->video_path)));
+    }
+
     public function test_replacement_preserves_identity_hidden_intent_publication_and_custom_cover(): void
     {
         $video = $this->upload(null, $this->cover());
