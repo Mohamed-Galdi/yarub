@@ -112,16 +112,10 @@
             </div>
 
         </div>
-        <section class="learning-discovery" dir="rtl" aria-labelledby="learning-discovery-heading">
-            <div class="learning-container">
-                <h2 id="learning-discovery-heading">تدريبك يبدأ من حسابك.</h2>
-                <p>اكتشف القدرات اللفظية ومهارات اللغة العربية. سجّل الدخول بحساب الطالب لتبدأ، دون شراء دورة أو اشتراك في الشروحات.</p>
-                <div class="learning-discovery-links">
-                    <a href="{{ route('qudrat') }}"><h3>القدرات اللفظية</h3><p>ستة أقسام لفهم العلاقات والسياق والنصوص، مع أسئلة قصيرة وشرح للإجابات.</p><span>استكشف القدرات وجرّب مثالًا ←</span></a>
-                    <a href="{{ route('arabic-skills') }}"><h3>مهارات اللغة العربية</h3><p>خمسة بنوك للنحو والإملاء والبلاغة والكتابة، مع تدريب سريع ونماذج كاملة.</p><span>استكشف المهارات وجرّب مثالًا ←</span></a>
-                </div>
-            </div>
-        </section>
+        {{-- /////////////////////////////// Sister platform: ARRIB /////////////////////////////// --}}
+        <x-arrib.home-section />
+        {{-- /////////////////////////////// Free training: Qudrat + Arabic skills /////////////////////////////// --}}
+        <x-learning.home-training />
         {{-- /////////////////////////////// Why Choose us section /////////////////////////////// --}}
         <div class="pt-16 px-8 md:px-4 lg:px-0">
             <div class="mx-auto max-w-screen-xl  relative">

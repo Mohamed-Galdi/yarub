@@ -1,0 +1,126 @@
+/* ARRIB (عَرِّب) sister-platform section on the home page and its student-panel link. */
+.arrib-sister { padding: 1rem 2rem 5rem; }
+.arrib-sister *, .arrib-sister *::before, .arrib-sister *::after { box-sizing: border-box; }
+.arrib-sister-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 1280px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 2rem;
+    min-height: 26rem;
+    border-radius: 2rem;
+    color: #fff;
+    background:
+        radial-gradient(circle at 18% 115%, rgba(129, 140, 248, .45), transparent 55%),
+        radial-gradient(circle at 95% -10%, rgba(255, 255, 255, .09), transparent 40%),
+        linear-gradient(135deg, #2f3070 0%, #1d1d47 55%, #151533 100%);
+    box-shadow: 0 30px 60px -35px rgba(21, 21, 51, .7);
+}
+/* Hairline border and dotted texture */
+.arrib-sister-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+    background-image: radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 60%);
+    mask-image: linear-gradient(to left, #000, transparent 60%);
+}
+.arrib-sister-copy { padding-block: 3.5rem; padding-inline-start: 3.5rem; }
+.arrib-sister-eyebrow {
+    color: #a5a8f0;
+    font: 700 .85rem judur, hacen, sans-serif;
+    letter-spacing: .02em;
+}
+.arrib-sister h2 { margin: 1rem 0 0; }
+.arrib-sister-logo {
+    display: block;
+    width: clamp(7rem, 11vw, 9.5rem);
+    height: auto;
+    filter: drop-shadow(0 8px 24px rgba(129, 140, 248, .35));
+}
+.arrib-sister-title {
+    display: block;
+    margin-top: 1rem;
+    font: 700 clamp(1.4rem, 2.2vw, 1.8rem)/1.5 hacen, sans-serif;
+    color: #fff;
+}
+.arrib-sister-lead {
+    max-width: 40ch;
+    margin-top: .75rem;
+    color: rgba(255, 255, 255, .68);
+    font: 1.1rem/1.8 nitaqat, sans-serif;
+}
+.arrib-sister-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 3rem;
+    margin-top: 2rem;
+    padding: .7rem 1.6rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #292a65;
+    font: 700 1rem judur, hacen, sans-serif;
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6);
+    transition: background-color .2s;
+}
+.arrib-sister-cta:hover { background: #ebebfa; }
+.arrib-sister-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.arrib-sister-cta svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+/* Browser window bleeding off the card's bottom and end edges */
+.arrib-sister-device {
+    align-self: end;
+    margin: 3.5rem 0 0;
+    margin-inline-end: 3.5rem;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+    background: #fff;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, .15),
+        0 -20px 60px -20px rgba(99, 102, 241, .55),
+        0 30px 60px rgba(0, 0, 0, .35);
+    transform: translateY(1px);
+}
+.arrib-sister-browser {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .55rem .8rem;
+    background: #eceef4;
+    border-bottom: 1px solid #dcdfe8;
+    direction: ltr;
+}
+.arrib-sister-browser span { width: .55rem; height: .55rem; border-radius: 50%; background: #c5c8d6; }
+.arrib-sister-browser b {
+    flex: 1;
+    max-width: 15rem;
+    margin-inline: auto;
+    padding: .15rem .7rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #565d71;
+    font: 600 .72rem/1.4 system-ui, sans-serif;
+    text-align: center;
+}
+.arrib-sister-device img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 1023px) {
+    .arrib-sister { padding-inline: 1rem; }
+    .arrib-sister-card { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; border-radius: 1.5rem; }
+    .arrib-sister-copy { padding: 2.5rem 1.75rem 0; text-align: center; }
+    .arrib-sister-lead, .arrib-sister-logo { margin-inline: auto; }
+    .arrib-sister-device { margin: 2.5rem 1.75rem 0; border-radius: 12px 12px 0 0; }
+}
+@media (max-width: 640px) {
+    .arrib-sister { padding-bottom: 3.5rem; }
+    .arrib-sister-device { margin-inline: 1rem; }
+}

@@ -41,4 +41,9 @@ return [
         'key' => env('MOYASAR_KEY'),
     ],
 
+    // ARRIB (عَرِّب): sister platform for beginners and non-native learners.
+    'arrib' => [
+        'url' => 'https://www.arrib.net/',
+    ],
+
 ];
