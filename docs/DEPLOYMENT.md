@@ -323,3 +323,38 @@ cached snapshot to expire. Video opens do not measure playback duration. These
 checks intentionally create analytics records for the designated account. Check
 normal playback and a mobile layout, then reopen access through the established
 maintenance procedure.
+
+## ARRIB links, home training section and student top bar — 2026-12-15
+
+This release adds an ARRIB (عَرِّب) sister-platform section to the home page,
+replaces the home training section (Qudrat and Arabic Skills), and rebuilds the
+student top bar with an account menu and an ARRIB link. It changes Blade, CSS,
+`config/services.php` (new `services.arrib.url`, hard-coded to
+`https://www.arrib.net/`) and adds static images under `public/assets/arrib/`.
+No routes, migrations, dependencies, environment values, imports or seeders change.
+
+After pulling, run from the host, one command at a time; stop on failure:
+
+```bash
+cd /var/www/yarub
+
+sudo -u www-data npm --cache=/var/cache/yarub-npm run build
+```
+
+If `node_modules` is absent, run the documented `npm ci` command first.
+
+```bash
+docker exec --user www-data --workdir /var/www/yarub yarub-php php artisan view:clear
+
+docker exec --user www-data --workdir /var/www/yarub yarub-php php artisan config:clear
+```
+
+`config:clear` only matters if configuration was cached; without it a cached
+configuration lacks `services.arrib.url` and the ARRIB links render with an empty
+address. Do not add `config:cache`, route caching or a container restart.
+
+Verify on desktop and mobile: the home page shows the ARRIB card after
+«أبرز الدورات» and its button opens arrib.net in a new tab; the training cards open
+`/qudrat` and `/arabic-skills`. With a designated student account, check the top bar
+on a course page and on `/student-dashboard/qudrat`: links, the ARRIB pill, the
+account menu (حسابي, الدعم, تسجيل الخروج) and the mobile menu button.
