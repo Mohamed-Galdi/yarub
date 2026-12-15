@@ -1,3 +1,5 @@
+@import "./student-topbar.css";
+
 /* Opt-in foundations for Arabic, right-to-left panel views. */
 .yarub-panel {
     --panel-brand: #292a65;
@@ -215,7 +217,6 @@
     margin-inline: auto;
     padding: 28px var(--panel-padding) 48px;
 }
-.panel-student .panel-topbar,
 .panel-student .panel-student-footer {
     background: var(--panel-surface);
     border-block-end: 1px solid var(--panel-line);
@@ -223,92 +224,6 @@
 .panel-student .panel-student-footer { border-block: 1px solid var(--panel-line) 0; }
 .panel-student .panel-student-footer h2 { font: 700 1.125rem judur, hacen, sans-serif; }
 .panel-student .panel-student-footer a { display: inline-flex; align-items: center; min-block-size: 44px; }
-.panel-student .panel-topbar-inner {
-    max-inline-size: 96rem;
-    margin-inline: auto;
-    padding: 8px var(--panel-padding);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
-}
-.panel-student .panel-wordmark {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    color: var(--panel-brand);
-    font: 700 1.6rem judur, hacen, sans-serif;
-}
-.panel-student #hs-base-header { flex: 1 0 100%; }
-.panel-student .panel-topbar-content,
-.panel-student .panel-topbar-links { display: flex; flex-direction: column; gap: 4px; }
-.panel-student .panel-topbar-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
-.panel-student .panel-topbar-tools {
-    border-block-start: 1px solid var(--panel-line);
-    margin-block-start: 4px;
-    padding-block-start: 8px;
-}
-.panel-student .panel-topbar :is([data-student-nav-item], .panel-topbar-icon, .panel-topbar-account) {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 8px;
-    min-block-size: 44px;
-    border-radius: 8px;
-    color: var(--panel-muted);
-    font-size: .9rem;
-}
-.panel-student .panel-topbar :is([data-student-nav-item], .panel-topbar-icon, .panel-topbar-account):hover,
-.panel-student .panel-topbar [aria-current] {
-    color: var(--panel-brand);
-    background: var(--panel-brand-soft);
-}
-.panel-student .panel-topbar [aria-current] { font-weight: 700; }
-.panel-student .panel-topbar svg { inline-size: 17px; block-size: 17px; color: inherit; }
-.panel-student .panel-topbar-account img {
-    inline-size: 28px;
-    block-size: 28px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-.panel-student .panel-topbar-account span {
-    max-inline-size: 8rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.panel-student .panel-topbar-icon { min-inline-size: 44px; justify-content: center; }
-@media (min-width: 1280px) {
-    .panel-student .panel-topbar .panel-topbar-toggle { display: none; }
-    .panel-student .panel-topbar-inner {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    }
-    .panel-student #hs-base-header,
-    .panel-student .panel-topbar-content { display: contents; }
-    .panel-student .panel-wordmark { grid-column: 1; justify-self: start; }
-    .panel-student .panel-topbar-links {
-        grid-column: 2;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-    }
-    .panel-student .panel-topbar-tools {
-        grid-column: 3;
-        justify-self: end;
-        justify-content: end;
-        min-inline-size: 0;
-        border: 0;
-        padding: 0;
-        margin: 0;
-    }
-    .panel-student .panel-topbar [data-student-nav-item] { white-space: nowrap; }
-}
-@media (max-width: 1279px) {
-    .panel-student .panel-topbar-content { max-block-size: 70vh; overflow-y: auto; padding: 5px; }
-}
-
 .yarub-panel .panel-table-region {
     overflow-x: auto;
     background: var(--panel-surface);
@@ -407,13 +322,6 @@
 .yarub-panel .panel-page-title + .panel-surface { margin-block-start: 12px; }
 .panel-student { min-block-size: 100vh; display: flex; flex-direction: column; }
 .panel-student #panel-content { flex: 1; }
-.panel-student .panel-topbar .panel-account-text { display: grid; }
-.panel-student .panel-topbar .panel-account-text small {
-    color: var(--panel-muted);
-    font-size: .7rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
 
 /* PowerGrid's default table wrapper uses negative gutters for its own page shell. */
 .panel-admin .panel-legacy [wire\:id] .overflow-x-auto { margin-inline: 0; }
